@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MecâniCar — Exclusão de dados / Data deletion</title>
+<title>Oficina Mecânica Fácil — Exclusão de dados / Data deletion</title>
 <style>
-  :root { --bg:#f8f8f8; --fg:#0a0a0a; --muted:#555; --card:#fff; --border:#ebebeb; --accent:#2563EB; }
+  :root { --bg:#f8f8f8; --fg:#0a0a0a; --muted:#555; --card:#fff; --border:#ebebeb; --accent:#D97706; }
   @media (prefers-color-scheme: dark) {
-    :root { --bg:#0a0a0a; --fg:#f5f5f5; --muted:#bbb; --card:#111; --border:#1e1e1e; --accent:#3B82F6; }
+    :root { --bg:#0a0a0a; --fg:#f5f5f5; --muted:#bbb; --card:#111; --border:#1e1e1e; --accent:#2DD4BF; }
   }
   * { box-sizing: border-box; }
   body { margin:0; background:var(--bg); color:var(--fg); font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; line-height:1.6; }
@@ -20,38 +20,74 @@
   .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px 20px; margin-top:16px; }
   a { color:var(--accent); }
   footer { margin-top:40px; font-size:.85rem; color:var(--muted); }
+  label { display:block; margin:12px 0; } label input:not([type=checkbox]) { display:block; width:100%; padding:12px; margin-top:4px; border:1px solid var(--border); border-radius:8px; background:var(--bg); color:var(--fg); font-size:1rem; }
+  button { min-height:44px; padding:10px 18px; border:0; border-radius:8px; background:#b91c1c; color:#fff; font-size:1rem; font-weight:700; }
 </style>
 </head>
 <body>
 <main>
-  <h1>MecâniCar — Como excluir seus dados / How to delete your data / Cómo eliminar tus datos</h1>
-  <p>Última atualização / Last updated / Última actualización: 11/10/2026</p>
+  <h1>Oficina Mecânica Fácil — Como excluir seus dados / How to delete your data / Cómo eliminar tus datos</h1>
+  <p>Última atualização / Last updated / Última actualización: 02/01/2027 (2027-01-02)</p>
   <p><a href="#pt">Português</a> · <a href="#en">English</a> · <a href="#es">Español</a></p>
 
+  <section id="conta">
+  <div class="card">
+  <h2 style="margin-top:0">Excluir conta e nuvem / Delete account and cloud / Eliminar cuenta y nube</h2>
+  <p>Apaga a conta e tudo o que está na nuvem. O que está no celular continua lá. Não dá para desfazer. A assinatura é cancelada na Play Store.<br><br>Deletes the account and everything in the cloud. Data on your phone stays. This cannot be undone. Cancel the subscription in the Play Store.<br><br>Elimina la cuenta y todo lo que está en la nube. Los datos del celular se quedan. No se puede deshacer. La suscripción se cancela en Play Store.</p>
+  <form id="f">
+    <label>E-mail / Correo<input id="e" type="email" autocomplete="username" required></label>
+    <label>Senha / Password / Contraseña<input id="s" type="password" autocomplete="current-password" required></label>
+    <label class="ck"><input id="c" type="checkbox" required> Entendi que não dá para desfazer / I understand this cannot be undone / Entiendo que no se puede deshacer</label>
+    <button id="b">Excluir conta / Delete account / Eliminar cuenta</button>
+    <p id="m" role="status"></p>
+  </form>
+  <p>Esqueceu a senha? / Forgot your password? / ¿Olvidaste la contraseña? <a href="mailto:nespolidigital@gmail.com">nespolidigital@gmail.com</a></p>
+  </div>
+  </section>
+  <script>
+  document.getElementById('f').addEventListener('submit', async function (ev) {
+    ev.preventDefault();
+    var m = document.getElementById('m'), b = document.getElementById('b');
+    var email = document.getElementById('e').value.trim().toLowerCase(), senha = document.getElementById('s').value;
+    b.disabled = true; m.textContent = '…';
+    try {
+      var t = new TextEncoder();
+      var k = await crypto.subtle.importKey('raw', t.encode(senha.normalize('NFKC')), 'PBKDF2', false, ['deriveBits']);
+      var bits = await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: t.encode('nespoli-nuvem|' + email), iterations: 300000 }, k, 256);
+      var chave = Array.from(new Uint8Array(bits)).map(function (x) { return x.toString(16).padStart(2, '0'); }).join('');
+      var r = await fetch('https://nespoli-nuvem.nespolidigital.workers.dev/conta/excluir-web', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ app: 'mecanicar', email: email, chave: chave }) });
+      if (r.ok) { this.reset(); m.textContent = 'Conta excluída. / Account deleted. / Cuenta eliminada.'; }
+      else if (r.status === 401) m.textContent = 'E-mail ou senha incorretos. / Wrong e-mail or password. / Correo o contraseña incorrectos.';
+      else throw 0;
+    } catch (x) { m.textContent = 'Não deu certo agora. Tente de novo. / Something went wrong. Try again. / No se pudo. Inténtalo de nuevo.'; }
+    b.disabled = false;
+  });
+  </script>
+
   <section id="pt">
-  <div class="card"><p>O MecâniCar (Nespoli Digital) não tem conta: seus dados ficam <strong>somente no seu celular</strong>. Você mesmo apaga tudo, a qualquer momento.</p></div>
+  <div class="card"><p>A Oficina Mecânica Fácil (Nespoli Digital) guarda os dados <strong>no seu celular</strong>. A conta é opcional: se você ligou a nuvem, apague também a conta, em Mais &gt; Conta e nuvem ou no formulário acima. Você mesmo apaga tudo, a qualquer momento.</p></div>
   <h2>Pelo app</h2>
   <ul>
-    <li>Abra o MecâniCar e toque na aba <strong>Mais</strong>.</li>
-    <li>Na <strong>Zona de Perigo</strong>, toque em <strong>Excluir Todos os Meus Dados</strong> e confirme em <strong>Apagar Definitivamente</strong>.</li>
+    <li>Abra a Oficina Mecânica Fácil, toque na aba <strong>Mais</strong> e abra <strong>Backup</strong>.</li>
+    <li>Na Zona de Perigo, toque em <strong>Excluir Todos os Meus Dados</strong>, digite <strong>EXCLUIR</strong> e toque em <strong>Apagar Definitivamente</strong>.</li>
   </ul>
-  <p>São apagados os dados da oficina, mecânicos, clientes, veículos, orçamentos, ordens de serviço, checklists, fotos, agenda, estoque, pagamentos e configurações. Não dá para desfazer; faça um backup antes, se quiser. Para apagar só um cliente, veículo ou documento, use a opção de excluir dele.</p>
+  <p>São apagados os dados da oficina, mecânicos, clientes, veículos, orçamentos, ordens de serviço, checklists, inspeções, fotos, agenda, estoque, pagamentos, despesas e configurações. Não dá para desfazer; faça um backup antes, se quiser (Mais &gt; Backup).</p>
   <h2>Pelo Android</h2>
-  <p>Desinstalar o app, ou <strong>Configurações &gt; Apps &gt; MecâniCar &gt; Armazenamento &gt; Limpar dados</strong>, também apaga tudo. PDFs e backups que você compartilhou ficam onde você os salvou (Downloads, Drive, WhatsApp...). A assinatura é gerenciada em Play Store &gt; Pagamentos e assinaturas.</p>
+  <p>Desinstalar o app, ou <strong>Configurações &gt; Apps &gt; Oficina Mecânica Fácil &gt; Armazenamento &gt; Limpar dados</strong>, também apaga tudo. PDFs, planilhas e backups que você compartilhou ficam onde você os salvou (Downloads, Drive, WhatsApp...). A assinatura é gerenciada em Play Store &gt; Pagamentos e assinaturas.</p>
   <p>Dúvidas: <a href="mailto:nespolidigital@gmail.com">nespolidigital@gmail.com</a> · <a href="mecanicar.html">Política de Privacidade</a></p>
   </section>
 
   <section id="en">
   <h2>English</h2>
-  <p>MecâniCar has no account; your data lives only on your phone. In the app, open the <strong>Mais</strong> (More) tab and, in the <strong>Zona de Perigo</strong> (Danger Zone), tap <strong>Excluir Todos os Meus Dados</strong> and confirm with <strong>Apagar Definitivamente</strong>. Shop details, mechanics, clients, vehicles, quotes, service orders, checklists, photos, schedule, stock and settings are deleted; this cannot be undone. Uninstalling the app or clearing its storage in Android settings also deletes everything. Files you shared stay where you saved them. Manage your subscription in Play Store &gt; Payments &amp; subscriptions. Questions: <a href="mailto:nespolidigital@gmail.com">nespolidigital@gmail.com</a></p>
+  <p>MechanicEasy (Oficina Mecânica Fácil) keeps your data on your phone. The account is optional: if you turned on the cloud, delete the account too, in More &gt; Account &amp; cloud or with the form above. In the app, open the <strong>More</strong> tab, go to <strong>Backup</strong>, tap <strong>Delete all my data</strong>, type <strong>DELETE</strong> and tap <strong>Delete permanently</strong>. Shop details, mechanics, customers, vehicles, estimates, work orders, check-ins, inspections, schedule, stock, payments, expenses, photos and settings are deleted; this cannot be undone. Uninstalling the app or clearing its storage in Android settings also deletes everything. Files you shared stay where you saved them. Manage your subscription in Play Store &gt; Payments &amp; subscriptions. Questions: <a href="mailto:nespolidigital@gmail.com">nespolidigital@gmail.com</a></p>
   </section>
 
   <section id="es">
   <h2>Español</h2>
-  <p>MecâniCar no tiene cuentas; tus datos están solo en tu teléfono. En la app, abre la pestaña <strong>Mais</strong> y, en la <strong>Zona de Perigo</strong>, toca <strong>Excluir Todos os Meus Dados</strong> y confirma con <strong>Apagar Definitivamente</strong>. Se eliminan los datos del taller, mecánicos, clientes, vehículos, presupuestos, órdenes de servicio, checklists, fotos, agenda, inventario y configuraciones; no se puede deshacer. Desinstalar la app o borrar su almacenamiento en los ajustes de Android también elimina todo. Los archivos compartidos quedan donde los guardaste. Gestiona la suscripción en Play Store &gt; Pagos y suscripciones. Dudas: <a href="mailto:nespolidigital@gmail.com">nespolidigital@gmail.com</a></p>
+  <p>Mecánica Fácil (Oficina Mecânica Fácil) guarda tus datos en tu teléfono. La cuenta es opcional: si activaste la nube, elimina también la cuenta, en Más &gt; Cuenta y nube o con el formulario de arriba. En la app, abre la pestaña <strong>Más</strong>, ve a <strong>Copia de seguridad</strong>, toca <strong>Eliminar todos mis datos</strong>, escribe <strong>ELIMINAR</strong> y toca <strong>Eliminar para siempre</strong>. Se eliminan los datos del taller, mecánicos, clientes, vehículos, presupuestos, órdenes, revisiones, inspecciones, agenda, inventario, pagos, gastos, fotos y configuraciones; no se puede deshacer. Desinstalar la app o borrar su almacenamiento en los ajustes de Android también elimina todo. Los archivos compartidos quedan donde los guardaste. Gestiona la suscripción en Play Store &gt; Pagos y suscripciones. Dudas: <a href="mailto:nespolidigital@gmail.com">nespolidigital@gmail.com</a></p>
   </section>
 
-  <footer>© 2026 Nespoli Digital</footer>
+  <footer>© 2027 Nespoli Digital</footer>
 </main>
 </body>
 </html>
