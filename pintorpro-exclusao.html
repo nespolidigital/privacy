@@ -20,38 +20,74 @@
   .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px 20px; margin-top:16px; }
   a { color:var(--accent); }
   footer { margin-top:40px; font-size:.85rem; color:var(--muted); }
+  label { display:block; margin:12px 0; } label input:not([type=checkbox]) { display:block; width:100%; padding:12px; margin-top:4px; border:1px solid var(--border); border-radius:8px; background:var(--bg); color:var(--fg); font-size:1rem; }
+  button { min-height:44px; padding:10px 18px; border:0; border-radius:8px; background:#b91c1c; color:#fff; font-size:1rem; font-weight:700; }
 </style>
 </head>
 <body>
 <main>
   <h1>Pintor Pro — Como excluir seus dados / How to delete your data / Cómo eliminar tus datos</h1>
-  <p>Última atualização / Last updated / Última actualización: 04/11/2026</p>
+  <p>Última atualização / Last updated / Última actualización: 02/01/2027 (2027-01-02)</p>
   <p><a href="#pt">Português</a> · <a href="#en">English</a> · <a href="#es">Español</a></p>
 
+  <section id="conta">
+  <div class="card">
+  <h2 style="margin-top:0">Excluir conta e nuvem / Delete account and cloud / Eliminar cuenta y nube</h2>
+  <p>Apaga a conta e tudo o que está na nuvem. O que está no celular continua lá. Não dá para desfazer. A assinatura é cancelada na Play Store.<br><br>Deletes the account and everything in the cloud. Data on your phone stays. This cannot be undone. Cancel the subscription in the Play Store.<br><br>Elimina la cuenta y todo lo que está en la nube. Los datos del celular se quedan. No se puede deshacer. La suscripción se cancela en Play Store.</p>
+  <form id="f">
+    <label>E-mail / Correo<input id="e" type="email" autocomplete="username" required></label>
+    <label>Senha / Password / Contraseña<input id="s" type="password" autocomplete="current-password" required></label>
+    <label class="ck"><input id="c" type="checkbox" required> Entendi que não dá para desfazer / I understand this cannot be undone / Entiendo que no se puede deshacer</label>
+    <button id="b">Excluir conta / Delete account / Eliminar cuenta</button>
+    <p id="m" role="status"></p>
+  </form>
+  <p>Esqueceu a senha? / Forgot your password? / ¿Olvidaste la contraseña? <a href="mailto:nespolidigital@gmail.com">nespolidigital@gmail.com</a></p>
+  </div>
+  </section>
+  <script>
+  document.getElementById('f').addEventListener('submit', async function (ev) {
+    ev.preventDefault();
+    var m = document.getElementById('m'), b = document.getElementById('b');
+    var email = document.getElementById('e').value.trim().toLowerCase(), senha = document.getElementById('s').value;
+    b.disabled = true; m.textContent = '…';
+    try {
+      var t = new TextEncoder();
+      var k = await crypto.subtle.importKey('raw', t.encode(senha.normalize('NFKC')), 'PBKDF2', false, ['deriveBits']);
+      var bits = await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: t.encode('nespoli-nuvem|' + email), iterations: 300000 }, k, 256);
+      var chave = Array.from(new Uint8Array(bits)).map(function (x) { return x.toString(16).padStart(2, '0'); }).join('');
+      var r = await fetch('https://nespoli-nuvem.nespolidigital.workers.dev/conta/excluir-web', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ app: 'pintorpro', email: email, chave: chave }) });
+      if (r.ok) { this.reset(); m.textContent = 'Conta excluída. / Account deleted. / Cuenta eliminada.'; }
+      else if (r.status === 401) m.textContent = 'E-mail ou senha incorretos. / Wrong e-mail or password. / Correo o contraseña incorrectos.';
+      else throw 0;
+    } catch (x) { m.textContent = 'Não deu certo agora. Tente de novo. / Something went wrong. Try again. / No se pudo. Inténtalo de nuevo.'; }
+    b.disabled = false;
+  });
+  </script>
+
   <section id="pt">
-  <div class="card"><p>O Pintor Pro (Nespoli Digital) não tem conta: seus dados ficam <strong>somente no seu celular</strong>. Você mesmo apaga tudo, a qualquer momento.</p></div>
+  <div class="card"><p>O Pintor Pro (Nespoli Digital) guarda os dados <strong>no seu celular</strong>. A conta é opcional: se você ligou a nuvem, apague também a conta, em Ajustes &gt; Conta e nuvem ou no formulário acima. Você mesmo apaga tudo, a qualquer momento.</p></div>
   <h2>Pelo app</h2>
   <ul>
     <li>Abra o Pintor Pro, toque na aba <strong>Ajustes</strong> e vá até a seção <strong>Privacidade</strong>.</li>
     <li>Toque em <strong>Excluir todos os meus dados</strong>, digite <strong>EXCLUIR</strong> e toque em <strong>Excluir tudo</strong>.</li>
   </ul>
-  <p>São apagados os seus dados profissionais, clientes, obras, cômodos, orçamentos, ordens de serviço, cores, vistorias, garantias, portfólio, agenda, estoque, equipamentos, equipe, financeiro, fotos, logotipo e configurações. Não dá para desfazer; faça um backup antes, se quiser (Ajustes &gt; Backup).</p>
+  <p>São apagados dados profissionais e logotipo, clientes (nome, telefone, endereço, e-mail e observações), obras, cômodos, medidas e fotos, orçamentos e assinaturas dos clientes, ordens de serviço, pagamentos e gastos, cores e sobras, agenda, equipe e diárias, estoque, equipamentos, fornecedores, vistorias, garantias, mensagens e configurações. Não dá para desfazer; faça um backup antes, se quiser (Ajustes &gt; Backup).</p>
   <h2>Pelo Android</h2>
-  <p>Desinstalar o app, ou <strong>Configurações &gt; Apps &gt; Pintor Pro &gt; Armazenamento &gt; Limpar dados</strong>, também apaga tudo. Orçamentos, ordens de serviço, garantias, relatórios e backups que você compartilhou ficam onde você os salvou (Downloads, Drive, WhatsApp...). A assinatura é gerenciada em Play Store &gt; Pagamentos e assinaturas.</p>
+  <p>Desinstalar o app, ou <strong>Configurações &gt; Apps &gt; Pintor Pro &gt; Armazenamento &gt; Limpar dados</strong>, também apaga tudo. PDFs, planilhas e backups que você compartilhou ficam onde você os salvou (Downloads, Drive, WhatsApp...). A assinatura é gerenciada em Play Store &gt; Pagamentos e assinaturas.</p>
   <p>Dúvidas: <a href="mailto:nespolidigital@gmail.com">nespolidigital@gmail.com</a> · <a href="pintorpro.html">Política de Privacidade</a></p>
   </section>
 
   <section id="en">
   <h2>English</h2>
-  <p>Pintor Pro has no account; your data lives only on your phone. In the app, open the <strong>Ajustes</strong> (Settings) tab, go to <strong>Privacidade</strong> (Privacy), tap <strong>Excluir todos os meus dados</strong>, type <strong>EXCLUIR</strong> and tap <strong>Excluir tudo</strong>. Shop details, clients, jobs, rooms, quotes, work orders, colors, inspections, warranties, portfolio, schedule, stock, equipment, team, finances, photos and settings are deleted; this cannot be undone. Uninstalling the app or clearing its storage in Android settings also deletes everything. Files you shared stay where you saved them. Manage your subscription in Play Store &gt; Payments &amp; subscriptions. Questions: <a href="mailto:nespolidigital@gmail.com">nespolidigital@gmail.com</a></p>
+  <p>Painter Pro (Pintor Pro) keeps your data on your phone. The account is optional: if you turned on the cloud, delete the account too, in Settings &gt; Account &amp; cloud or with the form above. In the app, open the <strong>Settings</strong> tab, go to <strong>Privacy</strong>, tap <strong>Delete all my data</strong>, type <strong>DELETE</strong> and tap <strong>Delete everything</strong>. Business details and logo, customers (name, phone, address, email and notes), jobs, rooms, measurements and photos, estimates and customer signatures, work orders, payments and expenses, colors and leftovers, schedule, crew and day rates, stock, equipment, suppliers, walkthroughs, warranties, messages and settings are deleted; this cannot be undone. Uninstalling the app or clearing its storage in Android settings also deletes everything. Files you shared stay where you saved them. Manage your subscription in Play Store &gt; Payments &amp; subscriptions. Questions: <a href="mailto:nespolidigital@gmail.com">nespolidigital@gmail.com</a></p>
   </section>
 
   <section id="es">
   <h2>Español</h2>
-  <p>Pintor Pro no tiene cuentas; tus datos están solo en tu teléfono. En la app, abre la pestaña <strong>Ajustes</strong>, ve a <strong>Privacidade</strong>, toca <strong>Excluir todos os meus dados</strong>, escribe <strong>EXCLUIR</strong> y toca <strong>Excluir tudo</strong>. Se eliminan los tus datos profesionales, clientes, obras, ambientes y medidas, presupuestos, órdenes de servicio, colores, inspecciones, garantías, portafolio, agenda, inventario, equipos, equipo, finanzas, fotos y configuraciones; no se puede deshacer. Desinstalar la app o borrar su almacenamiento en los ajustes de Android también elimina todo. Los archivos compartidos quedan donde los guardaste. Gestiona la suscripción en Play Store &gt; Pagos y suscripciones. Dudas: <a href="mailto:nespolidigital@gmail.com">nespolidigital@gmail.com</a></p>
+  <p>Pintor Pro (Pintor Pro) guarda tus datos en tu teléfono. La cuenta es opcional: si activaste la nube, elimina también la cuenta, en Ajustes &gt; Cuenta y nube o con el formulario de arriba. En la app, abre la pestaña <strong>Ajustes</strong>, ve a <strong>Privacidad</strong>, toca <strong>Eliminar todos mis datos</strong>, escribe <strong>ELIMINAR</strong> y toca <strong>Eliminar todo</strong>. Se eliminan datos profesionales y logo, clientes (nombre, teléfono, dirección, correo y notas), obras, ambientes, medidas y fotos, cotizaciones y firmas de los clientes, órdenes de trabajo, pagos y gastos, colores y sobrantes, agenda, equipo y jornales, inventario, equipos, proveedores, inspecciones, garantías, mensajes y configuraciones; no se puede deshacer. Desinstalar la app o borrar su almacenamiento en los ajustes de Android también elimina todo. Los archivos compartidos quedan donde los guardaste. Gestiona la suscripción en Play Store &gt; Pagos y suscripciones. Dudas: <a href="mailto:nespolidigital@gmail.com">nespolidigital@gmail.com</a></p>
   </section>
 
-  <footer>© 2026 Nespoli Digital</footer>
+  <footer>© 2027 Nespoli Digital</footer>
 </main>
 </body>
 </html>
