@@ -43,10 +43,11 @@
     <li><strong>Your clients and subcontractors:</strong> names, contact details, addresses, tax classification and other details you enter.</li>
     <li><strong>Jobs:</strong> estimates, contracts, change orders, daily logs, punch lists, permits, licenses, insurance dates, payments, photos and files you add.</li>
     <li><strong>Subscription:</strong> whether you have an active plan. Payments are processed by the app store; we never receive your card number.</li>
+    <li><strong>Error reports:</strong> when something fails in the app or the computer program, we receive the error description, the app version and technical details of the device or browser. If you are signed in, the report also includes your account ID and email. Performance data from a sample of sessions may also be sent.</li>
     <li><strong>Push notifications:</strong> a device identifier, used to send notifications about your jobs.</li>
   </ul>
   <h2>3. How we use it</h2>
-  <p>We use this information only to run the app: to save and sync your jobs, create your PDFs, send the alerts you turned on, manage your subscription, provide support and keep the service secure.</p>
+  <p>We use this information only to run the app: to save and sync your jobs, create your PDFs, send the alerts you turned on, manage your subscription, provide support, find and fix errors, and keep the service secure.</p>
   <h2>4. Where it is stored</h2>
   <p>Your data is stored in the cloud with Supabase, with encryption in transit and at rest and access restricted to your account. Some preferences and drafts are kept on your device.</p>
   <h2>5. Google Drive (optional)</h2>
@@ -58,12 +59,15 @@
     <tr><td>Supabase</td><td>Storage of account and job data</td></tr>
     <tr><td>OneSignal</td><td>Sending push notifications</td></tr>
     <tr><td>RevenueCat</td><td>Management of subscriptions and purchases</td></tr>
+    <tr><td>Sentry</td><td>Error reports, with account ID and email, to find and fix failures</td></tr>
     <tr><td>Google Play</td><td>Processing of subscription payments</td></tr>
   </table>
   <h2>7. Your rights</h2>
   <p>You can access, correct, export and delete your information in the app. Depending on your state (for example, California), you may have additional rights to know, delete and correct personal information, and not to be treated differently for using those rights. Write to <a href="mailto:nespolidigital@gmail.com">nespolidigital@gmail.com</a> to make a request.</p>
   <h2>8. Deleting your account</h2>
-  <p>Use Settings &gt; Delete account, or visit <a href="https://obrafacil.nespolidigital.com/excluir-conta">obrafacil.nespolidigital.com/excluir-conta</a> even if you no longer have the app. Your personal data is permanently deleted from our active databases, except for records we are legally required to keep. Deleting your account does not cancel a subscription: cancel it in the app store.</p>
+  <p>Use Settings &gt; Delete account, or visit <a href="https://obrafacil.nespolidigital.com/excluir-conta">obrafacil.nespolidigital.com/excluir-conta</a> even if you no longer have the app. Your personal data is permanently deleted from our active databases, except for records we are legally required to keep.</p>
+  <p><strong>Photos and files:</strong> deleting your account removes the records and links, but does not automatically delete the photo and document files already uploaded to our cloud storage. To ask for those files to be removed, write to <a href="mailto:nespolidigital@gmail.com">nespolidigital@gmail.com</a>, preferably before deleting your account. Files saved in your Google Drive stay there, under your control. Error reports already sent to Sentry are not deleted with the account either.</p>
+  <p>Deleting your account does not cancel a subscription: cancel it in the app store.</p>
   <h2>9. Cookies and tracking</h2>
   <p>We do not use third-party tracking cookies. Local storage on your device keeps your session, preferences and offline drafts. Outside Brazil there are no third-party ads.</p>
   <h2>10. Children</h2>
@@ -85,10 +89,11 @@
     <li><strong>Tus clientes y subcontratistas:</strong> nombres, documentos, contactos, direcciones y otros datos que registres.</li>
     <li><strong>Obras:</strong> presupuestos, contratos, adicionales, diarios, inspecciones, licencias, seguros, pagos, fotos y archivos que agregues.</li>
     <li><strong>Suscripción:</strong> si tienes un plan activo. Los pagos los procesa la tienda de aplicaciones; nunca recibimos el número de tu tarjeta.</li>
+    <li><strong>Informes de errores:</strong> cuando algo falla en la app o en el programa de computadora, recibimos la descripción del error, la versión de la app y datos técnicos del dispositivo o navegador. Si tienes la sesión iniciada, el informe incluye también el identificador de tu cuenta y tu correo. También pueden enviarse datos de rendimiento de una muestra de los usos.</li>
     <li><strong>Notificaciones push:</strong> un identificador del dispositivo, para enviar avisos sobre tus obras.</li>
   </ul>
   <h2>3. Para qué los usamos</h2>
-  <p>Solo para que la app funcione: guardar y sincronizar tus obras, crear tus PDF, enviar los avisos que actives, gestionar tu suscripción, darte soporte y proteger el servicio. Los tratamos para cumplir el contrato contigo, con tu consentimiento cuando hace falta y para cumplir la ley.</p>
+  <p>Solo para que la app funcione: guardar y sincronizar tus obras, crear tus PDF, enviar los avisos que actives, gestionar tu suscripción, darte soporte, encontrar y corregir errores y proteger el servicio. Los tratamos para cumplir el contrato contigo, con tu consentimiento cuando hace falta y para cumplir la ley.</p>
   <h2>4. Dónde se guardan</h2>
   <p>En la nube con Supabase, con cifrado y acceso limitado a tu cuenta. Los servidores pueden estar fuera de tu país. Algunas preferencias y borradores se guardan en tu dispositivo.</p>
   <h2>5. Google Drive (opcional)</h2>
@@ -100,6 +105,7 @@
     <tr><td>Supabase</td><td>Almacenamiento de los datos de la cuenta y de la obra</td></tr>
     <tr><td>OneSignal</td><td>Envío de notificaciones push</td></tr>
     <tr><td>RevenueCat</td><td>Gestión de suscripciones y compras</td></tr>
+    <tr><td>Sentry</td><td>Informes de errores, con identificador de la cuenta y correo, para encontrar y corregir fallas</td></tr>
     <tr><td>Google Play</td><td>Procesamiento de los pagos de la suscripción</td></tr>
   </table>
   <h2>7. Tus derechos</h2>
@@ -107,7 +113,9 @@
   <h2>8. Datos de tus clientes</h2>
   <p>Tú decides qué datos de clientes y subcontratistas registras y eres responsable de tener derecho a hacerlo. Nosotros los tratamos solo para prestarte el servicio.</p>
   <h2>9. Eliminar tu cuenta</h2>
-  <p>Usa Configuración &gt; Eliminar cuenta o entra en <a href="https://obrafacil.nespolidigital.com/excluir-conta">obrafacil.nespolidigital.com/excluir-conta</a> aunque ya no tengas la app. Tus datos se borran de nuestras bases activas, salvo los que la ley nos obligue a conservar. Eliminar la cuenta no cancela la suscripción: cancélala en la tienda.</p>
+  <p>Usa Configuración &gt; Eliminar cuenta o entra en <a href="https://obrafacil.nespolidigital.com/excluir-conta">obrafacil.nespolidigital.com/excluir-conta</a> aunque ya no tengas la app. Tus datos se borran de nuestras bases activas, salvo los que la ley nos obligue a conservar.</p>
+  <p><strong>Fotos y archivos:</strong> al eliminar la cuenta se borran los registros y los enlaces, pero no se borran automáticamente los archivos de fotos y documentos ya subidos a nuestro almacenamiento en la nube. Para pedir que se eliminen, escribe a <a href="mailto:nespolidigital@gmail.com">nespolidigital@gmail.com</a>, de preferencia antes de eliminar la cuenta. Los archivos guardados en tu Google Drive siguen allí, bajo tu control. Los informes de errores ya enviados a Sentry tampoco se borran con la cuenta.</p>
+  <p>Eliminar la cuenta no cancela la suscripción: cancélala en la tienda.</p>
   <h2>10. Cookies y seguimiento</h2>
   <p>No usamos cookies de seguimiento de terceros. El almacenamiento de tu dispositivo guarda la sesión, las preferencias y los borradores sin conexión. Fuera de Brasil no hay anuncios de terceros.</p>
   <h2>11. Menores</h2>
